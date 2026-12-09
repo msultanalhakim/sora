@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Sage Green. Brand #96bf8a untuk grafik, progres, fokus & aksen. Teks & tombol memakai versi gelap
+     (primary #4A7440 = kontras 5.4:1 di atas putih, lolos WCAG AA) karena #96bf8a sendiri hanya 2:1. */
+  --color-sage: #96bf8a;
+  --color-primary: #4A7440;
+  --color-primary-hover: #3B6132;
+  --color-primary-bright: #7DA871;
+  --color-forest: #2D4F28;
+  --color-sage-soft: #E4EFE0;
+  --color-mist: #F1F7EF;
+  --color-canvas: #F7F9F6;
+  --color-line: #E5ECE3;
+  --color-ink: #1B2419;
+  --color-ink-soft: #4B5A49;
+  --color-success: #3F7A38;
+  --color-success-soft: #E4EFE0;
+  --color-warning: #EAB308;
+  --color-warning-ink: #92400E;
+  --color-danger: #E11D48;
+
+  /* Netral bernuansa sage: border, teks sekunder & latar lama (slate-*) ikut selaras tanpa mengubah tiap file */
+  --color-slate-50: #F7F9F6;
+  --color-slate-100: #EFF3ED;
+  --color-slate-200: #E5ECE3;
+  --color-slate-300: #CDD8CB;
+  --color-slate-400: #7E8C7B;
+  --color-slate-500: #667563;
+  --color-slate-600: #4B5A49;
+  --color-slate-700: #3A473A;
+  --color-slate-800: #28332A;
+  --color-slate-900: #1B2419;
+}
+
+:root {
+  color-scheme: only light;
+}
+
+/* Autofill browser (mis. pilihan email tersimpan): tetap terang & terbaca */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+select:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-ink);
+  caret-color: var(--color-ink);
+  box-shadow: 0 0 0 100px #ffffff inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+body {
+  @apply bg-canvas font-sans text-ink antialiased;
+  /* Angka sejajar presisi di seluruh aplikasi (metrik, tanggal, tabel) */
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bayangan lembut khas kartu: tipis, menyebar, tanpa garis keras */
+.surface {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+/* Tabel modern: header bergaris titik halus, baris tanpa garis, sorotan kapsul saat hover/dipilih */
+.mtable { width: 100%; border-collapse: separate; border-spacing: 0 2px; font-size: 13px; }
+.mtable thead th { padding: 0.65rem 1rem; font-size: 12px; font-weight: 600; color: var(--color-slate-500); border-bottom: 1px dotted var(--color-slate-300); white-space: nowrap; }
+.mtable tbody td { padding: 0.75rem 1rem; background: transparent; transition: background-color 0.12s; }
+.mtable tbody tr:hover td, .mtable tbody tr[data-selected='true'] td { background: rgb(228 239 224 / 0.8); }
+.mtable tbody tr td:first-child { border-top-left-radius: 1rem; border-bottom-left-radius: 1rem; }
+.mtable tbody tr td:last-child { border-top-right-radius: 1rem; border-bottom-right-radius: 1rem; }
+.scrollbar-thin { scrollbar-width: thin; scrollbar-color: #CDD8CB transparent; }
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Pil filter & tab: area klik cukup besar tanpa membesarkan tampilan */
+.tnum { font-variant-numeric: tabular-nums; }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drawer-in {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: none; }
+}
+.anim-fade { animation: fade-in 0.14s ease-out; }
+.anim-pop { animation: pop-in 0.15s ease-out; }
+.anim-drawer { animation: drawer-in 0.18s ease-out; }
+@keyframes slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes sheet-in {
+  from { opacity: 0.6; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+/* Bottom-sheet di mobile; di layar >= sm tampil sebagai dialog tengah */
+.anim-sheet { animation: sheet-in 0.2s ease-out; }
+@media (min-width: 640px) {
+  .anim-sheet { animation: pop-in 0.15s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade, .anim-pop, .anim-drawer, .anim-sheet { animation: none; }
+}
+/* Tombol & input cukup besar di layar sentuh; cegah zoom otomatis iOS saat fokus input */
+@media (max-width: 639px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea { font-size: 16px; }
+}
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; }
+
+/* Tabel direktori: garis tipis, tanpa latar baris, header kapital kecil */
+.dtable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.dtable thead th { padding: 0.65rem 1rem; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-slate-400); border-bottom: 1px solid #E5ECE3; white-space: nowrap; }
+.dtable tbody td { padding: 0.85rem 1rem; border-bottom: 1px solid #F0F4EE; transition: background-color 0.12s; }
+.dtable tbody tr:last-child td { border-bottom: 0; }
+.dtable tbody tr:hover td, .dtable tbody tr[data-selected='true'] td { background: rgb(241 247 239 / 0.75); }
